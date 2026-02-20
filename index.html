@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wheel of Names</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <span class="logo">🎡</span>
+    <h1>Wheel of Names</h1>
+  </header>
+
+  <main>
+    <!-- Left sidebar: name input + numbered list -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Names</h2>
+        <span id="entryCount" class="entry-count">0 entries</span>
+      </div>
+      <textarea
+        id="nameInput"
+        placeholder="Enter names, one per line…&#10;&#10;Alice&#10;Bob&#10;Charlie"
+        spellcheck="false"
+      ></textarea>
+      <button id="updateBtn" class="btn-primary">Update Wheel</button>
+      <ol id="nameList" class="name-list" aria-label="Numbered name list"></ol>
+    </aside>
+
+    <!-- Center: wheel + spin button -->
+    <section class="wheel-section">
+      <div class="wheel-wrapper">
+        <canvas id="wheelCanvas" aria-label="Spinning wheel"></canvas>
+        <div class="pointer" aria-hidden="true"></div>
+      </div>
+      <button id="spinBtn" class="btn-spin" disabled>SPIN</button>
+      <p id="rigHint" class="rig-hint" hidden>
+        Press a number while spinning to secretly choose the winner…
+      </p>
+    </section>
+  </main>
+
+  <!-- Winner modal -->
+  <div id="winnerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="winnerText">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="winner-card">
+        <div class="trophy" aria-hidden="true">🏆</div>
+        <h2>Congratulations!</h2>
+        <h3 id="winnerText"></h3>
+        <p class="wins-label">wins!</p>
+        <button id="closeModal" class="btn-primary">Spin Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
